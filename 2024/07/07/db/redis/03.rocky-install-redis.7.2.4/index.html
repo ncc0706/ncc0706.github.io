@@ -279,20 +279,20 @@ var _hmt = _hmt || [];
       
         <h2 id="下载-redis-源码"><a href="#下载-redis-源码" class="headerlink" title="下载 redis 源码"></a>下载 redis 源码</h2><p><a target="_blank" rel="noopener" href="https://download.redis.io/releases/redis-7.2.4.tar.gz">redis-7.2.4.tar.gz</a></p>
 <p><a target="_blank" rel="noopener" href="https://redis.io/download">https://redis.io/download</a></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 下载到 /opt 目录下</span></span><br><span class="line">wget https://download.redis.io/releases/redis-7.2.4.tar.gz -P /opt</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 下载到 /opt 目录下</span></span><br><span class="line">wget https://download.redis.io/releases/redis-7.2.4.tar.gz <span class="attr">-P</span> /opt</span><br></pre></td></tr></table></figure>
 
 <span id="more"></span>
 
 <h2 id="编译安装"><a href="#编译安装" class="headerlink" title="编译安装"></a>编译安装</h2><p><strong>安装 gcc</strong></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">yum install -y gcc</span><br><span class="line"></span><br><span class="line">[root@node01 ~]# gcc -v</span><br><span class="line">Using built-in specs.</span><br><span class="line">COLLECT_GCC=gcc</span><br><span class="line">COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/11/lto-wrapper</span><br><span class="line">OFFLOAD_TARGET_NAMES=nvptx-none</span><br><span class="line">OFFLOAD_TARGET_DEFAULT=1</span><br><span class="line">Target: x86_64-redhat-linux</span><br><span class="line">Configured with: ../configure --enable-bootstrap --enable-host-pie --enable-host-bind-now --enable-languages=c,c++,fortran,lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --enable-plugin --enable-initfini-array --without-isl --enable-multilib --with-linker-hash-style=gnu --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_64=x86-64-v2 --with-arch_32=x86-64 --build=x86_64-redhat-linux --with-build-config=bootstrap-lto --enable-link-serialization=1</span><br><span class="line">Thread model: posix</span><br><span class="line">Supported LTO compression algorithms: zlib zstd</span><br><span class="line">gcc version 11.4.1 20231218 (Red Hat 11.4.1-3) (GCC) </span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">yum install <span class="attr">-y</span> gcc</span><br><span class="line"></span><br><span class="line">[root@node01 ~]# gcc <span class="attr">-v</span></span><br><span class="line">Using built-in specs.</span><br><span class="line">COLLECT_GCC=gcc</span><br><span class="line">COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/11/lto-wrapper</span><br><span class="line">OFFLOAD_TARGET_NAMES=nvptx-none</span><br><span class="line">OFFLOAD_TARGET_DEFAULT=1</span><br><span class="line">Target: x86_64-redhat-linux</span><br><span class="line">Configured with: ../configure <span class="attr">--enable-bootstrap</span> <span class="attr">--enable-host-pie</span> <span class="attr">--enable-host-bind-now</span> <span class="attr">--enable-languages</span>=c,c++,fortran,lto <span class="attr">--prefix</span>=/usr <span class="attr">--mandir</span>=/usr/share/man <span class="attr">--infodir</span>=/usr/share/info <span class="attr">--with-bugurl</span>=https://bugs.rockylinux.org/ <span class="attr">--enable-shared</span> <span class="attr">--enable-threads</span>=posix <span class="attr">--enable-checking</span>=release <span class="attr">--with-system-zlib</span> <span class="attr">--enable-__cxa_atexit</span> <span class="attr">--disable-libunwind-exceptions</span> <span class="attr">--enable-gnu-unique-object</span> <span class="attr">--enable-linker-build-id</span> <span class="attr">--with-gcc-major-version-only</span> <span class="attr">--enable-plugin</span> <span class="attr">--enable-initfini-array</span> <span class="attr">--without-isl</span> <span class="attr">--enable-multilib</span> <span class="attr">--with-linker-hash-style</span>=gnu <span class="attr">--enable-offload-targets</span>=nvptx-none <span class="attr">--without-cuda-driver</span> <span class="attr">--enable-gnu-indirect-function</span> <span class="attr">--enable-cet</span> <span class="attr">--with-tune</span>=generic <span class="attr">--with-arch_64</span>=x86-64-v2 <span class="attr">--with-arch_32</span>=x86-64 <span class="attr">--build</span>=x86_64-redhat-linux <span class="attr">--with-build-config</span>=bootstrap-lto <span class="attr">--enable-link-serialization</span>=1</span><br><span class="line">Thread model: posix</span><br><span class="line">Supported LTO compression algorithms: zlib zstd</span><br><span class="line">gcc version 11.4.1 20231218 (Red Hat 11.4.1-3) (GCC) </span><br></pre></td></tr></table></figure>
 
 
 
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">tar -zxvf redis-7.2.4.tar.gz</span><br><span class="line"><span class="built_in">cd</span> redis-7.2.4</span><br><span class="line"></span><br><span class="line"><span class="comment"># 编译 并指定安装目录</span></span><br><span class="line">make PREFIX=/usr/local/redis7 install</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">tar <span class="attr">-zxvf</span> redis-7.2.4.tar.gz</span><br><span class="line"><span class="built_in">cd</span> redis-7.2.4</span><br><span class="line"></span><br><span class="line"><span class="comment"># 编译 并指定安装目录</span></span><br><span class="line">make PREFIX=/usr/local/redis7 install</span><br></pre></td></tr></table></figure>
 
 <p>看到下面的结果就说明安装成功</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Hint: It<span class="string">&#x27;s a good idea to run &#x27;</span>make <span class="built_in">test</span><span class="string">&#x27; ;)</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    INSTALL redis-server</span></span><br><span class="line"><span class="string">    INSTALL redis-benchmark</span></span><br><span class="line"><span class="string">    INSTALL redis-cli</span></span><br><span class="line"><span class="string">make[1]: Leaving directory &#x27;</span>/opt/redis-7.2.4/src<span class="string">&#x27;</span></span><br></pre></td></tr></table></figure>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 创建配置文件目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /usr/local/redis7/&#123;etc,data,<span class="built_in">log</span>&#125;</span><br><span class="line"></span><br><span class="line"><span class="built_in">cp</span> /opt/redis-7.2.4/redis.conf /usr/local/redis7/etc</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将bin目录添加到环境变量中</span></span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PATH</span>:/usr/local/redis7/bin</span><br><span class="line"></span><br><span class="line"><span class="comment"># 启动 redis服务</span></span><br><span class="line">redis-server /usr/local/redis7/etc/redis.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># 关闭服务</span></span><br><span class="line">redis-cli shutdown</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 创建配置文件目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /usr/local/redis7/&#123;etc,data,<span class="built_in">log</span>&#125;</span><br><span class="line"></span><br><span class="line"><span class="built_in">cp</span> /opt/redis-7.2.4/redis.conf /usr/local/redis7/etc</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将bin目录添加到环境变量中</span></span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PATH</span>:/usr/local/redis7/bin</span><br><span class="line"></span><br><span class="line"><span class="comment"># 启动 redis服务</span></span><br><span class="line">redis-server /usr/local/redis7/etc/redis.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># 关闭服务</span></span><br><span class="line">redis-cli shutdown</span><br></pre></td></tr></table></figure>
 
 <p><strong>启动成功</strong></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">[root@node01 redis-7.2.4]# redis-server /usr/local/redis7/etc/redis.conf</span><br><span class="line">18091:C 07 Jul 2024 10:53:56.568 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add &#x27;vm.overcommit_memory = 1&#x27; to /etc/sysctl.conf and then reboot or run the command &#x27;sysctl vm.overcommit_memory=1&#x27; for this to take effect.</span><br><span class="line">18091:C 07 Jul 2024 10:53:56.568 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo</span><br><span class="line">18091:C 07 Jul 2024 10:53:56.568 * Redis version=7.2.4, bits=64, commit=00000000, modified=0, pid=18091, just started</span><br><span class="line">18091:C 07 Jul 2024 10:53:56.569 * Configuration loaded</span><br><span class="line">18091:M 07 Jul 2024 10:53:56.569 * Increased maximum number of open files to 10032 (it was originally set to 1024).</span><br><span class="line">18091:M 07 Jul 2024 10:53:56.569 * monotonic clock: POSIX clock_gettime</span><br><span class="line">                _._                                                  </span><br><span class="line">           _.-``__ &#x27;&#x27;-._                                             </span><br><span class="line">      _.-``    `.  `_.  &#x27;&#x27;-._           Redis 7.2.4 (00000000/0) 64 bit</span><br><span class="line">  .-`` .-```.  ```\/    _.,_ &#x27;&#x27;-._                                  </span><br><span class="line"> (    &#x27;      ,       .-`  | `,    )     Running in standalone mode</span><br><span class="line"> |`-._`-...-` __...-.``-._|&#x27;` _.-&#x27;|     Port: 6379</span><br><span class="line"> |    `-._   `._    /     _.-&#x27;    |     PID: 18091</span><br><span class="line">  `-._    `-._  `-./  _.-&#x27;    _.-&#x27;                                   </span><br><span class="line"> |`-._`-._    `-.__.-&#x27;    _.-&#x27;_.-&#x27;|                                  </span><br><span class="line"> |    `-._`-._        _.-&#x27;_.-&#x27;    |           https://redis.io       </span><br><span class="line">  `-._    `-._`-.__.-&#x27;_.-&#x27;    _.-&#x27;                                   </span><br><span class="line"> |`-._`-._    `-.__.-&#x27;    _.-&#x27;_.-&#x27;|                                  </span><br><span class="line"> |    `-._`-._        _.-&#x27;_.-&#x27;    |                                  </span><br><span class="line">  `-._    `-._`-.__.-&#x27;_.-&#x27;    _.-&#x27;                                   </span><br><span class="line">      `-._    `-.__.-&#x27;    _.-&#x27;                                       </span><br><span class="line">          `-._        _.-&#x27;                                           </span><br><span class="line">              `-.__.-&#x27;                                               </span><br><span class="line"></span><br><span class="line">18091:M 07 Jul 2024 10:53:56.573 * Server initialized</span><br><span class="line">18091:M 07 Jul 2024 10:53:56.574 * Ready to accept connections tcp</span><br></pre></td></tr></table></figure>
@@ -320,7 +320,7 @@ var _hmt = _hmt || [];
 
 
 <p>创建用户</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">groupadd db</span><br><span class="line"><span class="comment"># -M 不创建家目录</span></span><br><span class="line"><span class="comment"># -s 不允许登录</span></span><br><span class="line"><span class="comment"># -g 指定用户组</span></span><br><span class="line">useradd -M -s /sbin/nologin redis -g db</span><br><span class="line"></span><br><span class="line"><span class="built_in">chown</span> -R redis:db /usr/local/redis7</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">groupadd db</span><br><span class="line"><span class="comment"># -M 不创建家目录</span></span><br><span class="line"><span class="comment"># -s 不允许登录</span></span><br><span class="line"><span class="comment"># -g 指定用户组</span></span><br><span class="line">useradd <span class="attr">-M</span> <span class="attr">-s</span> /sbin/nologin redis <span class="attr">-g</span> db</span><br><span class="line"></span><br><span class="line"><span class="built_in">chown</span> <span class="attr">-R</span> redis:db /usr/local/redis7</span><br></pre></td></tr></table></figure>
 
 <p><code>vim /usr/lib/systemd/system/redis7.service</code></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">[Unit]</span><br><span class="line">Description=Redis7.2.4</span><br><span class="line">After=network.target</span><br><span class="line">  </span><br><span class="line">[Service]</span><br><span class="line">Type=forking</span><br><span class="line">ExecStart=/usr/local/redis7/bin/redis-server /usr/local/redis7/etc/redis.conf </span><br><span class="line">ExecStop=/usr/local/redis7/bin/redis-cli shutdown</span><br><span class="line">ExecReload=/bin/kill -s HUP $MAINPID</span><br><span class="line">PrivateTmp=true</span><br><span class="line">RestartSec=10</span><br><span class="line">User=redis</span><br><span class="line">Group=db</span><br><span class="line">LimitCORE=infinity</span><br><span class="line">LimitNOFILE=10032</span><br><span class="line">LimitNPROC=10032</span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br></pre></td></tr></table></figure>
@@ -353,7 +353,7 @@ var _hmt = _hmt || [];
 <p>上面的配置只是临时生效，需要写入到 <code>/etc/rc.d/rc.local</code> 中, 并添加执行权限</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">chmod +x /etc/rc.d/rc.local</span><br></pre></td></tr></table></figure>
 
-<h2 id="开放端口"><a href="#开放端口" class="headerlink" title="开放端口"></a>开放端口</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">firewall-cmd --add-port=6379/tcp --permanent               <span class="comment">#永久添加6379端口例外(全局)</span></span><br><span class="line">firewall-cmd --remove-port=6379/tcp --permanent            <span class="comment">#永久删除6379端口例外(全局)</span></span><br><span class="line">firewall-cmd --reload</span><br></pre></td></tr></table></figure>
+<h2 id="开放端口"><a href="#开放端口" class="headerlink" title="开放端口"></a>开放端口</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">firewall-cmd <span class="attr">--add-port</span>=6379/tcp <span class="attr">--permanent</span>               <span class="comment">#永久添加6379端口例外(全局)</span></span><br><span class="line">firewall-cmd <span class="attr">--remove-port</span>=6379/tcp <span class="attr">--permanent</span>            <span class="comment">#永久删除6379端口例外(全局)</span></span><br><span class="line">firewall-cmd <span class="attr">--reload</span></span><br></pre></td></tr></table></figure>
 
 <h2 id="连接-redis"><a href="#连接-redis" class="headerlink" title="连接 redis"></a>连接 redis</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">redis-cli -h 192.168.154.128 -p 6379</span><br></pre></td></tr></table></figure>
 
@@ -701,11 +701,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">angular</a>
+                <a href="javascript:void(0)" class="js-tag color3">windows</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">windows</a>
+                <a href="javascript:void(0)" class="js-tag color3">angular</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -853,15 +853,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ss</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color1">proxy</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">sts</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ss</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -889,6 +889,18 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">frida</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">alpine</a>
               </li>
              
@@ -902,18 +914,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">archlinux</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">frida</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -945,15 +945,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">razor</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">elk</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">ffmpeg</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">razor</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1001,7 +1001,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
+                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1009,7 +1009,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
+                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1105,10 +1105,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ab</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">wget</a>
               </li>
              
@@ -1118,6 +1114,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">微信支付</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ab</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1149,11 +1149,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
+                <a href="javascript:void(0)" class="js-tag color5">kali</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">kali</a>
+                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
               </li>
              
               <li class="article-tag-list-item">

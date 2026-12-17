@@ -8,15 +8,15 @@
   <link rel="dns-prefetch" href="http://yoursite.com">
   <title>ArchLinux 安装 | Niu Yuxian&#39;blog</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="滚动更新12345678910## 正常更新sudo pacman -Syu-----sudo pacman --sync --needed archlinux-keyringsudo pacman --sync --refresh-----## 出错时，尝试pacman -Sy archlinux-keyring &amp;&amp; pacman -Su    开启远程ssh服务1234567">
+  <meta name="description" content="安装包 1234567pacman -S &lt;pkg_name&gt; # 执行包的安装, 可通过空格间隔多个包名pacman -Sy &lt;pkg_name&gt; # 该命令是先同步包数据后再执行安装pacman -Sv &lt;pkg_name&gt; # 在显示一些操作信息后执行安装pacman -Su            # 更新所有软件pacman -Syu">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ArchLinux 安装">
 <meta property="og:url" content="http://yoursite.com/2019/08/28/archlinux/archlinux/index.html">
 <meta property="og:site_name" content="Niu Yuxian&#39;blog">
-<meta property="og:description" content="滚动更新12345678910## 正常更新sudo pacman -Syu-----sudo pacman --sync --needed archlinux-keyringsudo pacman --sync --refresh-----## 出错时，尝试pacman -Sy archlinux-keyring &amp;&amp; pacman -Su    开启远程ssh服务1234567">
+<meta property="og:description" content="安装包 1234567pacman -S &lt;pkg_name&gt; # 执行包的安装, 可通过空格间隔多个包名pacman -Sy &lt;pkg_name&gt; # 该命令是先同步包数据后再执行安装pacman -Sv &lt;pkg_name&gt; # 在显示一些操作信息后执行安装pacman -Su            # 更新所有软件pacman -Syu">
 <meta property="og:locale">
 <meta property="article:published_time" content="2019-08-28T08:41:34.000Z">
-<meta property="article:modified_time" content="2019-08-28T08:41:34.000Z">
+<meta property="article:modified_time" content="2026-12-17T20:15:00.000Z">
 <meta property="article:author" content="Niu Yuxian">
 <meta property="article:tag" content="archlinux">
 <meta name="twitter:card" content="summary">
@@ -270,22 +270,36 @@ var _hmt = _hmt || [];
         
         <a href="/2019/08/28/archlinux/archlinux/" class="archive-article-date">
   	<time datetime="2019-08-28T08:41:34.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2019-08-28</time>
-  	更新：2019-08-28
+  	更新：2026-12-17
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <h2 id="滚动更新"><a href="#滚动更新" class="headerlink" title="滚动更新"></a>滚动更新</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">## 正常更新</span><br><span class="line">sudo pacman -Syu</span><br><span class="line">-----</span><br><span class="line">sudo pacman --sync --needed archlinux-keyring</span><br><span class="line">sudo pacman --sync --refresh</span><br><span class="line">-----</span><br><span class="line"></span><br><span class="line">## 出错时，尝试</span><br><span class="line">pacman -Sy archlinux-keyring &amp;&amp; pacman -Su</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+        <p><strong>安装包</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-S</span> &lt;pkg_name&gt; <span class="comment"># 执行包的安装, 可通过空格间隔多个包名</span></span><br><span class="line">pacman <span class="attr">-Sy</span> &lt;pkg_name&gt; <span class="comment"># 该命令是先同步包数据后再执行安装</span></span><br><span class="line">pacman <span class="attr">-Sv</span> &lt;pkg_name&gt; <span class="comment"># 在显示一些操作信息后执行安装</span></span><br><span class="line">pacman <span class="attr">-Su</span>            <span class="comment"># 更新所有软件</span></span><br><span class="line">pacman <span class="attr">-Syu</span>           <span class="comment"># 更新软件源并更新软件</span></span><br><span class="line">pacman <span class="attr">-Syyu</span>          <span class="comment"># 强行更新一遍再更新软件</span></span><br><span class="line">pacman <span class="attr">-U</span> &lt;local_pkg&gt; <span class="comment"># 安装本地包, 其拓展名为 pkg, tar.gz etc.</span></span><br></pre></td></tr></table></figure>
 
+<p><strong>删除包</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-R</span> &lt;pkg_name&gt; <span class="comment"># 该命令只删除包, 不删除其依赖</span></span><br><span class="line">pacman <span class="attr">-Rs</span> &lt;pkg_name&gt; <span class="comment"># 删除包的同时, 删除其依赖</span></span><br><span class="line">pacman <span class="attr">-Rd</span> &lt;pkg_name&gt; <span class="comment"># 删除包的同时, 不检查其依赖</span></span><br><span class="line">pacman <span class="attr">-Rns</span> &lt;pkg_name&gt; <span class="comment"># 删除包的同时，删除其依赖, 并删除 &lt;pkg&gt; 全局配置文件, Recommands</span></span><br></pre></td></tr></table></figure>
 
+<p><strong>搜索包</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-Q</span>  <span class="comment"># 列出所有软件包</span></span><br><span class="line">pacman <span class="attr">-Qe</span> <span class="comment"># 查询安装的软件</span></span><br><span class="line">pacman <span class="attr">-Qea</span> <span class="comment"># 查询安装的软件, 但不显示 version</span></span><br><span class="line">pacman <span class="attr">-Qs</span> &lt;pkg_name&gt; <span class="comment"># 查询本地安装的所有名称带 &lt;pkg_name&gt; 的软件</span></span><br><span class="line">pacman <span class="attr">-Qdt</span> <span class="comment"># 查询所有孤儿软件, 不再需要的</span></span><br><span class="line">pacman <span class="attr">-Qdtq</span> <span class="comment"># 查询所有不再被依赖的包名</span></span><br><span class="line">pacman <span class="attr">-Ss</span> &lt;keyword&gt; <span class="comment"># 搜索含关键字的包, 并且查询名支持 Regex</span></span><br><span class="line">pacman <span class="attr">-Qi</span> &lt;pkg_name&gt; <span class="comment"># 查看有关包的信息</span></span><br><span class="line">pacman <span class="attr">-Ql</span> &lt;pkg_name&gt; <span class="comment"># 列出该包的文件</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="开启远程ssh服务"><a href="#开启远程ssh服务" class="headerlink" title="开启远程ssh服务"></a>开启远程ssh服务</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"># systemctl enable sshd.service     开机启动</span><br><span class="line"># systemctl start sshd.service      立即启动</span><br><span class="line"># systemctl restart sshd.service    立即重启</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">开启root远程登录</span><br><span class="line">PermitRootLogin yes</span><br><span class="line"></span><br><span class="line">开启密码认证登录</span><br><span class="line">PasswordAuthentication yes</span><br></pre></td></tr></table></figure>
+<p><strong>其它</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-Sw</span> &lt;pkg_name&gt; <span class="comment"># 只下载包,不安装</span></span><br><span class="line">pacman <span class="attr">-Sc</span>  <span class="comment"># Pacman 下载的包文件位于 /var/cache/pacman/pkg/ 目录, 该命令将清理未安装的包文件</span></span><br><span class="line">pacman <span class="attr">-Scc</span> <span class="comment"># 清理所有的缓存文件</span></span><br></pre></td></tr></table></figure>
+
 <span id="more"></span>
 
+<h2 id="滚动更新"><a href="#滚动更新" class="headerlink" title="滚动更新"></a>滚动更新</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 Arch Linux 中，使用一条命令即可对整个系统进行更新、真正的滚动升级</span></span><br><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">-Syu</span></span><br><span class="line"></span><br><span class="line"><span class="comment">## 出错时，尝试</span></span><br><span class="line">pacman <span class="attr">-Sy</span> archlinux-keyring &amp;&amp; pacman <span class="attr">-Su</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 更新密钥环</span></span><br><span class="line"><span class="comment"># pacman -S archlinux-keyring</span></span><br><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">--sync</span> <span class="attr">--needed</span> archlinux-keyring</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只刷新包数据库</span></span><br><span class="line"><span class="comment"># pacman -Sy</span></span><br><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">--sync</span> <span class="attr">--refresh</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 如果你已经使用 pacman -Sy 将本地的包数据库与远程的仓库进行了同步，也可以只执行</span></span><br><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">-Su</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 开始强制滚动更新</span></span><br><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">-Syyu</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="开启远程ssh服务"><a href="#开启远程ssh服务" class="headerlink" title="开启远程ssh服务"></a>开启远程ssh服务</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># systemctl enable sshd.service     开机启动</span></span><br><span class="line"><span class="comment"># systemctl start sshd.service      立即启动</span></span><br><span class="line"><span class="comment"># systemctl restart sshd.service    立即重启</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">开启root远程登录</span><br><span class="line">PermitRootLogin <span class="built_in">yes</span></span><br><span class="line"></span><br><span class="line">开启密码认证登录</span><br><span class="line">PasswordAuthentication <span class="built_in">yes</span></span><br></pre></td></tr></table></figure>
+<!--more-->
+
 <h2 id="分区"><a href="#分区" class="headerlink" title="分区"></a>分区</h2><p>lsblk 查看系统分区(fdisk -l)</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">NAME  MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT</span><br><span class="line">loop0   7:0    0 489.5M  1 loop /run/archiso/sfs/airootfs</span><br><span class="line">sda     8:0    0    60G  0 disk</span><br><span class="line">sr0    11:0    1   602M  0 rom  /run/archiso/bootmnt</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">NAME  MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT</span><br><span class="line">loop0   7:0    0 489.5M  1 loop /run/archiso/sfs/airootfs</span><br><span class="line">sda     8:0    0    60G  0 disk</span><br><span class="line">sr0    11:0    1   602M  0 rom  /run/archiso/bootmnt</span><br></pre></td></tr></table></figure>
 
 <p> 对于一个选定的硬盘，有一些分区是必须要有的：</p>
 <ol>
@@ -294,19 +308,23 @@ var _hmt = _hmt || [];
 <li>Swap 可以在一个独立的分区上设置，也可以直接建立 交换文件。</li>
 </ol>
 <p>因为我前面设置的是EFI引导，因此需要在此处需分一个EFI分区（EFI分区推荐大小为512MB）。使用cfdisk分区命令后进入分区界面</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Device               Start             End                    Sectors       Size Type</span><br><span class="line">/dev/sda1            2048              1050623                1048576       512M EFI System</span><br><span class="line">/dev/sda2            1050624           121612287              120561664     57.5G Linux filesystem</span><br><span class="line">/dev/sda3            121612288         125829086              4216799       2G Linux swap</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Device               Start             End                    Sectors       Size Type</span><br><span class="line">/dev/sda1            2048              1050623                1048576       512M EFI System</span><br><span class="line">/dev/sda2            1050624           121612287              120561664     57.5G Linux filesystem</span><br><span class="line">/dev/sda3            121612288         125829086              4216799       2G Linux swap</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <p><strong>格式化分区</strong><br>分区完成后，需要对分区做格式化处理，由于这里使用了EFI分区，因为EFI分区需要FAT32文件格式（如果是在真机上已安装有Windows的情况下安装Linux成双系统，且以EFI引导系统，则EFI分区不需要再次格式化），所以需要将其格式化为FAT32格式；根分区格式化为ext4格式；设置并开启Swap分区：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">mkfs.fat -F32 /dev/sda1</span><br><span class="line">mkfs.ext4 /dev/sda2</span><br><span class="line">mkswap /dev/sda3 -L Swap</span><br><span class="line">swapon /dev/sda3</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">mkfs.fat <span class="attr">-F32</span> /dev/sda1</span><br><span class="line">mkfs.ext4 /dev/sda2</span><br><span class="line">mkswap /dev/sda3 <span class="attr">-L</span> Swap</span><br><span class="line">swapon /dev/sda3</span><br></pre></td></tr></table></figure>
 <p><strong>挂载分区</strong><br>格式话完成后，需要将分区挂载到 &#x2F;mnt ，先挂载根分区（这里是&#x2F;dev&#x2F;sda2）；再挂载EFI分区（这里是&#x2F;dev&#x2F;sda1），挂载EFI分区时，需要在&#x2F;mnt上先创建 boot&#x2F;EFI  目录，然后将EFI分区挂载到&#x2F;mnt&#x2F;boot&#x2F;EFI上；Sawp分区不需要挂载：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">mount /dev/sda2 /mnt</span><br><span class="line"></span><br><span class="line">mkdir -p /mnt/boot/efi</span><br><span class="line">mount /dev/sda1 /mnt/boot/efi</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<h2 id="国内源"><a href="#国内源" class="headerlink" title="国内源"></a>国内源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">echo &#x27;## China\nServer = http://mirrors.aliyun.com/archlinux/$repo/os/$arch&#x27; &gt; mrlist</span><br><span class="line">grep -A 1 &#x27;China&#x27; /etc/pacman.d/mirrorlist|grep -v &#x27;\-\-&#x27; &gt;&gt; mrlist</span><br><span class="line">cat /etc/pacman.d/mirrorlist &gt;&gt; mrlist</span><br><span class="line">cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak</span><br><span class="line">mv mrlist /etc/pacman.d/mirrorlist</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">mount /dev/sda2 /mnt</span><br><span class="line"></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /mnt/boot/efi</span><br><span class="line">mount /dev/sda1 /mnt/boot/efi</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="国内源"><a href="#国内源" class="headerlink" title="国内源"></a>国内源</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;## China\nServer = http://mirrors.aliyun.com/archlinux/$repo/os/$arch&#x27;</span> &gt; mrlist</span><br><span class="line">grep <span class="attr">-A</span> 1 <span class="string">&#x27;China&#x27;</span> /etc/pacman.d/mirrorlist|grep <span class="attr">-v</span> <span class="string">&#x27;\-\-&#x27;</span> &gt;&gt; mrlist</span><br><span class="line"><span class="built_in">cat</span> /etc/pacman.d/mirrorlist &gt;&gt; mrlist</span><br><span class="line"><span class="built_in">cp</span> /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak</span><br><span class="line"><span class="built_in">mv</span> mrlist /etc/pacman.d/mirrorlist</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 可以指定多个</span></span><br><span class="line">vim /etc/pacman.d/mirrorlist</span><br><span class="line"></span><br><span class="line">Server = https://mirrors.cernet.edu.cn/archlinux/<span class="variable">$repo</span>/os/<span class="variable">$arch</span></span><br><span class="line">Server = https://mirrors.sjtug.sjtu.edu.cn/archlinux/<span class="variable">$repo</span>/os/<span class="variable">$arch</span></span><br><span class="line">Server = https://mirrors.zju.edu.cn/archlinux/<span class="variable">$repo</span>/os/<span class="variable">$arch</span></span><br><span class="line">Server = https://mirrors.tuna.tsinghua.edu.cn/archlinux/<span class="variable">$repo</span>/os/<span class="variable">$arch</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">-Syyu</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="开始安装基本操作系统"><a href="#开始安装基本操作系统" class="headerlink" title="开始安装基本操作系统"></a>开始安装基本操作系统</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br></pre></td><td class="code"><pre><span class="line">pacstrap -i /mnt base base-devel vim</span><br><span class="line">genfstab -U -p /mnt &gt;&gt; /mnt/etc/fstab</span><br><span class="line">cat /mnt/etc/fstab</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">配置基础系统</span><br><span class="line">切换到新系统</span><br><span class="line">arch-chroot /mnt /bin/bash</span><br><span class="line"></span><br><span class="line">## 本地语言设置</span><br><span class="line">vim /etc/locale.gen</span><br><span class="line">反注释（删掉前面的#） </span><br><span class="line">en_US.UTF-8 UTF-8 </span><br><span class="line">zh_CN.UTF-8 UTF-8 </span><br><span class="line">这两个，退出保存 </span><br><span class="line"></span><br><span class="line">locale-gen</span><br><span class="line"></span><br><span class="line">echo LANG=en_US.UTF-8 &gt; /etc/locale.conf</span><br><span class="line"></span><br><span class="line">ln -sf /usr/share/zoneinfo/Asia/Beijing /etc/localtime</span><br><span class="line"></span><br><span class="line">设置硬件时间</span><br><span class="line">hwclock --systohc --utc</span><br><span class="line"></span><br><span class="line">echo archlinux &gt; /etc/hostname</span><br><span class="line">vim /etc/hosts    # 将主机名填入</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">cat /etc/hosts</span><br><span class="line">127.0.0.1 localhost.localdomain localhost &lt;主机名&gt;</span><br><span class="line">::1   localhost.localdomain localhost &lt;主机名&gt;</span><br><span class="line"></span><br><span class="line">systemctl start dhcpcd.service</span><br><span class="line">systemctl enable dhcpcd.service</span><br><span class="line"></span><br><span class="line"># 安装网络工具</span><br><span class="line">pacman -S net-tools，dnsutils，inetutils，iproute2</span><br><span class="line"></span><br><span class="line"># 设置root密码</span><br><span class="line">passwd</span><br><span class="line"></span><br><span class="line"># 安装grub</span><br><span class="line">pacman -S grub efibootmgr</span><br><span class="line">grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=GRUB --recheck</span><br><span class="line">grub-mkconfig -o /boot/grub/grub.cfg</span><br><span class="line"></span><br><span class="line">reboot</span><br><span class="line"></span><br><span class="line">安装xorg框架</span><br><span class="line">pacman -S xorg xorg-xinit xorg-server</span><br><span class="line"></span><br><span class="line">显卡驱动</span><br><span class="line">#pacman -S xf86-video-ati      AMD显卡</span><br><span class="line">#pacman -S xf86-video-nouveau  N卡</span><br><span class="line">#pacman -S xf86-video-vesa     通用显卡</span><br><span class="line">pacman -S xf86-video-vmware   vmware虚拟机的显卡</span><br><span class="line"></span><br><span class="line">pacman -S xf86-input-keyboard  图形界面的键盘驱动</span><br><span class="line">pacman -S xf86-input-mouse     鼠标的驱动</span><br><span class="line">## gnome</span><br><span class="line">pacman -S gnome gnome-extra</span><br><span class="line"></span><br><span class="line">登录器</span><br><span class="line">pacman -S gdm</span><br><span class="line">systemctl enable gdm    开机启动</span><br><span class="line"></span><br><span class="line">中文字体</span><br><span class="line">pacman -S ttf-dejavu wqy-zenhei wqy-microhei</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">pacman -S open-vm-tools</span><br><span class="line">systemctl start vmtoolsd</span><br><span class="line">cat /proc/version &gt; /etc/arch-release        ----将版本信息写入 open-vm-tools将读取的文档</span><br></pre></td></tr></table></figure>
+<h2 id="开始安装基本操作系统"><a href="#开始安装基本操作系统" class="headerlink" title="开始安装基本操作系统"></a>开始安装基本操作系统</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br></pre></td><td class="code"><pre><span class="line">pacstrap <span class="attr">-i</span> /mnt base base-devel vim</span><br><span class="line">genfstab <span class="attr">-U</span> <span class="attr">-p</span> /mnt &gt;&gt; /mnt/etc/fstab</span><br><span class="line"><span class="built_in">cat</span> /mnt/etc/fstab</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">配置基础系统</span><br><span class="line">切换到新系统</span><br><span class="line">arch-chroot /mnt /bin/bash</span><br><span class="line"></span><br><span class="line"><span class="comment">## 本地语言设置</span></span><br><span class="line">vim /etc/locale.gen</span><br><span class="line">反注释（删掉前面的#） </span><br><span class="line">en_US.UTF-8 UTF-8 </span><br><span class="line">zh_CN.UTF-8 UTF-8 </span><br><span class="line">这两个，退出保存 </span><br><span class="line"></span><br><span class="line">locale-gen</span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span> LANG=en_US.UTF-8 &gt; /etc/locale.conf</span><br><span class="line"></span><br><span class="line"><span class="built_in">ln</span> <span class="attr">-sf</span> /usr/share/zoneinfo/Asia/Beijing /etc/localtime</span><br><span class="line"></span><br><span class="line">设置硬件时间</span><br><span class="line">hwclock <span class="attr">--systohc</span> <span class="attr">--utc</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span> archlinux &gt; /etc/hostname</span><br><span class="line">vim /etc/hosts    <span class="comment"># 将主机名填入</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="built_in">cat</span> /etc/hosts</span><br><span class="line">127.0.0.1 localhost.localdomain localhost &lt;主机名&gt;</span><br><span class="line">::1   localhost.localdomain localhost &lt;主机名&gt;</span><br><span class="line"></span><br><span class="line">systemctl start dhcpcd.service</span><br><span class="line">systemctl <span class="built_in">enable</span> dhcpcd.service</span><br><span class="line"></span><br><span class="line"><span class="comment"># 安装网络工具</span></span><br><span class="line">pacman <span class="attr">-S</span> net-tools，dnsutils，inetutils，iproute2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置root密码</span></span><br><span class="line">passwd</span><br><span class="line"></span><br><span class="line"><span class="comment"># 安装grub</span></span><br><span class="line">pacman <span class="attr">-S</span> grub efibootmgr</span><br><span class="line">grub-install <span class="attr">--target</span>=x86_64-efi <span class="attr">--efi-directory</span>=/boot/efi <span class="attr">--bootloader-id</span>=GRUB <span class="attr">--recheck</span></span><br><span class="line">grub-mkconfig <span class="attr">-o</span> /boot/grub/grub.cfg</span><br><span class="line"></span><br><span class="line">reboot</span><br><span class="line"></span><br><span class="line">安装xorg框架</span><br><span class="line">pacman <span class="attr">-S</span> xorg xorg-xinit xorg-server</span><br><span class="line"></span><br><span class="line">显卡驱动</span><br><span class="line"><span class="comment">#pacman -S xf86-video-ati      AMD显卡</span></span><br><span class="line"><span class="comment">#pacman -S xf86-video-nouveau  N卡</span></span><br><span class="line"><span class="comment">#pacman -S xf86-video-vesa     通用显卡</span></span><br><span class="line">pacman <span class="attr">-S</span> xf86-video-vmware   vmware虚拟机的显卡</span><br><span class="line"></span><br><span class="line">pacman <span class="attr">-S</span> xf86-input-keyboard  图形界面的键盘驱动</span><br><span class="line">pacman <span class="attr">-S</span> xf86-input-mouse     鼠标的驱动</span><br><span class="line"><span class="comment">## gnome</span></span><br><span class="line">pacman <span class="attr">-S</span> gnome gnome-extra</span><br><span class="line"></span><br><span class="line">登录器</span><br><span class="line">pacman <span class="attr">-S</span> gdm</span><br><span class="line">systemctl <span class="built_in">enable</span> gdm    开机启动</span><br><span class="line"></span><br><span class="line">中文字体</span><br><span class="line">pacman <span class="attr">-S</span> ttf-dejavu wqy-zenhei wqy-microhei</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">pacman <span class="attr">-S</span> open-vm-tools</span><br><span class="line">systemctl start vmtoolsd</span><br><span class="line"><span class="built_in">cat</span> /proc/version &gt; /etc/arch-release        <span class="attr">----</span>将版本信息写入 open-vm-tools将读取的文档</span><br></pre></td></tr></table></figure>
 
 
 
-<h2 id="时区-使用北京（默认只提供北京、新疆）"><a href="#时区-使用北京（默认只提供北京、新疆）" class="headerlink" title="时区 使用北京（默认只提供北京、新疆）"></a>时区 使用北京（默认只提供北京、新疆）</h2><p>ln -sf &#x2F;usr&#x2F;share&#x2F;zoneinfo&#x2F;Asia&#x2F;Beijing &#x2F;etc&#x2F;localtime</p>
+<h2 id="时区-使用北京（默认只提供北京、新疆）"><a href="#时区-使用北京（默认只提供北京、新疆）" class="headerlink" title="时区 使用北京（默认只提供北京、新疆）"></a>时区 使用北京（默认只提供北京、新疆）</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ln</span> <span class="attr">-sf</span> /usr/share/zoneinfo/Asia/Beijing /etc/localtime</span><br></pre></td></tr></table></figure>
+
+
+
+
 <h2 id="测试"><a href="#测试" class="headerlink" title="测试"></a>测试</h2><p>efivar-tester<br>ls &#x2F;sys&#x2F;firmware&#x2F;efi&#x2F; #查看是否支持uefi</p>
 <h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><p>最近换了电脑，以前的老电脑使用的是旧BIOS架构启动，新电脑都变成了新的BIOS架构即UEFI启动（UEFI是新BIOS架构，自从UEFI出来之后，老的BIOS架构便被称为legacy），在安装grub时比之前稍微麻烦了一点</p>
 <p>先简单知道几个必要的名词：</p>
@@ -318,16 +336,21 @@ var _hmt = _hmt || [];
 <p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/JMLiu/p/10205946.html%EF%BC%88%E8%A7%A3%E5%86%B3%E7%AA%97%E5%8F%A3%E8%87%AA%E9%80%82%E5%BA%94%EF%BC%89">https://www.cnblogs.com/JMLiu/p/10205946.html（解决窗口自适应）</a></p>
 <p><a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_41570565/article/details/83933927">https://blog.csdn.net/weixin_41570565/article/details/83933927</a></p>
 <h2 id="网络配置"><a href="#网络配置" class="headerlink" title="网络配置"></a>网络配置</h2><p>开机启动dhcp服务<br>systemctl enable dhcpcd</p>
-<h2 id="ssh服务"><a href="#ssh服务" class="headerlink" title="ssh服务"></a>ssh服务</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"># pacman -S openssh 安装服务</span><br><span class="line"></span><br><span class="line"># systemctl enable sshd.service     开机启动</span><br><span class="line"># systemctl start sshd.service      立即启动</span><br><span class="line"># systemctl restart sshd.service    立即重启</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">开启root远程登录</span><br><span class="line">PermitRootLogin yes</span><br><span class="line"></span><br><span class="line">开启密码认证登录</span><br><span class="line">PasswordAuthentication yes</span><br></pre></td></tr></table></figure>
+<h2 id="ssh服务"><a href="#ssh服务" class="headerlink" title="ssh服务"></a>ssh服务</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="comment"># pacman -S openssh 安装服务</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># systemctl enable sshd.service     开机启动</span></span><br><span class="line"><span class="comment"># systemctl start sshd.service      立即启动</span></span><br><span class="line"><span class="comment"># systemctl restart sshd.service    立即重启</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">开启root远程登录</span><br><span class="line">PermitRootLogin <span class="built_in">yes</span></span><br><span class="line"></span><br><span class="line">开启密码认证登录</span><br><span class="line">PasswordAuthentication <span class="built_in">yes</span></span><br></pre></td></tr></table></figure>
 
 
-<h2 id="图形界面"><a href="#图形界面" class="headerlink" title="图形界面"></a>图形界面</h2><p>pacman -S xorg-server xorg-xinit</p>
-<p>pacman -S xf86-video-vesa</p>
-<p>pacman -S gnome gnome-extra</p>
-<p>pacman -S lxde</p>
-<p>systemctl enable lxdm.service</p>
-<p>pacman -Sy firefox</p>
-<h2 id="美化"><a href="#美化" class="headerlink" title="美化"></a>美化</h2><p>pacman -S gnome-tweak-tool</p>
+<h2 id="图形界面"><a href="#图形界面" class="headerlink" title="图形界面"></a>图形界面</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-S</span> xorg-server xorg-xinit</span><br><span class="line"></span><br><span class="line">pacman <span class="attr">-S</span> xf86-video-vesa</span><br><span class="line"></span><br><span class="line">pacman <span class="attr">-S</span> gnome gnome-extra</span><br><span class="line"></span><br><span class="line">pacman <span class="attr">-S</span> lxde</span><br><span class="line"></span><br><span class="line">systemctl <span class="built_in">enable</span> lxdm.service</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">pacman <span class="attr">-Sy</span> firefox</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h2 id="美化"><a href="#美化" class="headerlink" title="美化"></a>美化</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-S</span> gnome-tweak-tool</span><br></pre></td></tr></table></figure>
+
+
+
+
+
 <p>不要使用下面的这个软件，应当使用系统软件中的Dash to Dock</p>
 <p>pacman -S docky</p>
 <p>pacman -R docky</p>
@@ -341,13 +364,14 @@ var _hmt = _hmt || [];
 <p>whereis google-chrome-stable<br>google-chrome-stable: &#x2F;usr&#x2F;bin&#x2F;google-chrome-stable &#x2F;usr&#x2F;share&#x2F;man&#x2F;man1&#x2F;google-chrome-stable.1.gz</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">vim /usr/bin/google-chrome-stable</span><br><span class="line">添加--no-sandbox</span><br><span class="line"># Launch</span><br><span class="line">exec /opt/google/chrome/google-chrome $CHROME_USER_FLAGS &quot;$@&quot; --no-sandbox</span><br></pre></td></tr></table></figure>
 
-<h4 id="chrome"><a href="#chrome" class="headerlink" title="chrome"></a>chrome</h4><p>第1步：安装基础开发包</p>
+<h4 id="chrome"><a href="#chrome" class="headerlink" title="chrome"></a>chrome</h4><p><a target="_blank" rel="noopener" href="https://cn.linux-console.net/?p=18337">https://cn.linux-console.net/?p=18337</a></p>
+<p>第1步：安装基础开发包</p>
 <p>要从 AUR 安装软件包，您必须安装 Git 和 base-devel 组。基础开发组包含从源代码编译的所有基本工具。</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo pacman <span class="operator">-</span>S <span class="comment">--needed base-devel git</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">-S</span> <span class="attr">--needed</span> base-devel git</span><br></pre></td></tr></table></figure>
 
 <p>第 2 步：从 AUR 安装 Chrome</p>
 <p>从 AUR 克隆 Google Chrome 并按如下方式安装：</p>
-<figure class="highlight dos"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git clone https://aur.archlinux.org/google-chrome.git</span><br><span class="line"><span class="built_in">cd</span> google-chrome</span><br><span class="line">makepkg -si</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://aur.archlinux.org/google-chrome.git</span><br><span class="line"><span class="built_in">cd</span> google-chrome</span><br><span class="line">makepkg <span class="attr">-si</span></span><br></pre></td></tr></table></figure>
 
 <p>第 3 步：随后升级 Google Chrome</p>
 <p>当新版本的 Google Chrome 发布并在 AUR 中可用时，您可以像这样手动升级：</p>
@@ -380,16 +404,16 @@ var _hmt = _hmt || [];
 <p>（1）安装open-vm-tools包，启动vmtoolsd服务</p>
 <p>（2）安装xf86-video-vmware。这个包一定要安装，不知道怎么回事，<strong>官方的指导就是不提这个</strong>，所以很多人安装好了open-vm-tools，服务也启动了，并且可以实现宿主机和虚拟机之间的拖拽和复制粘贴，可就是不能自适应窗口，要逼疯掉。其实原因在于，虚拟机是虚拟的显卡，所以没有显卡的支持，自适应分辨率就无从谈起，只要安装这个xf86-video-vmware，一切问题就迎刃而解了。</p>
 <p>（3）顺便把 xf86-input-vmmouse,libdnet,uriparser，libsigc++，libmspack这几个报也安转了吧，我也没生就是干啥的，但是看安装manjaro的到vmware的时候，它自己安装了这些包，不得不说，manjaro真的是做了好多工作啊，连你的系统安装在虚拟机里面它都能检测到，并帮你安装你要的包，连open-vm-tools都帮你安装好了</p>
-<h2 id="登录壁纸"><a href="#登录壁纸" class="headerlink" title="登录壁纸"></a>登录壁纸</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">curl -L -O http://archibold.io/sh/archibold</span><br><span class="line">chmod +x archibold</span><br><span class="line">mv archibold /usr/bin</span><br><span class="line"></span><br><span class="line">## 指定登录背景</span><br><span class="line">archibold login-background /root/Pictures/01.jpg </span><br></pre></td></tr></table></figure>
+<h2 id="登录壁纸"><a href="#登录壁纸" class="headerlink" title="登录壁纸"></a>登录壁纸</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">curl <span class="attr">-L</span> <span class="attr">-O</span> http://archibold.io/sh/archibold</span><br><span class="line"><span class="built_in">chmod</span> +x archibold</span><br><span class="line"><span class="built_in">mv</span> archibold /usr/bin</span><br><span class="line"></span><br><span class="line"><span class="comment">## 指定登录背景</span></span><br><span class="line">archibold login-background /root/Pictures/01.jpg </span><br></pre></td></tr></table></figure>
 
-<h2 id="zsh"><a href="#zsh" class="headerlink" title="zsh"></a>zsh</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">pacman -S git zsh</span><br><span class="line"></span><br><span class="line">sh -c &quot;$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh)&quot;</span><br><span class="line"></span><br><span class="line">pygmalion</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="zsh"><a href="#zsh" class="headerlink" title="zsh"></a>zsh</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-S</span> git zsh</span><br><span class="line"></span><br><span class="line">sh <span class="attr">-c</span> <span class="string">&quot;<span class="subst">$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh)</span>&quot;</span></span><br><span class="line"></span><br><span class="line">pygmalion</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
-<h2 id="开发环境"><a href="#开发环境" class="headerlink" title="开发环境"></a>开发环境</h2><h3 id="Java"><a href="#Java" class="headerlink" title="Java"></a>Java</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">tar -zxvf jdk-8u141-linux-x64.tar.gz -C /opt</span><br><span class="line">ln -s /opt/jdk1.8.0_141 /opt/java8</span><br><span class="line"></span><br><span class="line">vim /etc/profile</span><br><span class="line"></span><br><span class="line">export JAVA_HOME=/opt/java8</span><br><span class="line"></span><br><span class="line">export CLASSPATH=.:$JAVA_HOME/jre/rt.jar:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar</span><br><span class="line">export PATH=$PATH:$HOME/bin:$JAVA_HOME/bin:$MVN_HOME/bin:$SCALA_HOME/bin:</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="开发环境"><a href="#开发环境" class="headerlink" title="开发环境"></a>开发环境</h2><h3 id="Java"><a href="#Java" class="headerlink" title="Java"></a>Java</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">tar <span class="attr">-zxvf</span> jdk-8u141-linux-x64.tar.gz <span class="attr">-C</span> /opt</span><br><span class="line"><span class="built_in">ln</span> <span class="attr">-s</span> /opt/jdk1.8.0_141 /opt/java8</span><br><span class="line"></span><br><span class="line">vim /etc/profile</span><br><span class="line"></span><br><span class="line"><span class="built_in">export</span> JAVA_HOME=/opt/java8</span><br><span class="line"></span><br><span class="line"><span class="built_in">export</span> CLASSPATH=.:<span class="variable">$JAVA_HOME</span>/jre/rt.jar:<span class="variable">$JAVA_HOME</span>/lib/dt.jar:<span class="variable">$JAVA_HOME</span>/lib/tools.jar</span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PATH</span>:<span class="variable">$HOME</span>/bin:<span class="variable">$JAVA_HOME</span>/bin:<span class="variable">$MVN_HOME</span>/bin:<span class="variable">$SCALA_HOME</span>/bin:</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
-<h3 id="Gradle"><a href="#Gradle" class="headerlink" title="Gradle"></a>Gradle</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">export GRADLE_HOME=/opt/gradle</span><br><span class="line">export PATH=$PATH:$GRADLE_HOME/bin:</span><br><span class="line"></span><br><span class="line">验证gradle</span><br><span class="line">gradle -v</span><br></pre></td></tr></table></figure>
+<h3 id="Gradle"><a href="#Gradle" class="headerlink" title="Gradle"></a>Gradle</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> GRADLE_HOME=/opt/gradle</span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PATH</span>:<span class="variable">$GRADLE_HOME</span>/bin:</span><br><span class="line"></span><br><span class="line">验证gradle</span><br><span class="line">gradle <span class="attr">-v</span></span><br></pre></td></tr></table></figure>
 
 <h3 id="VSCode"><a href="#VSCode" class="headerlink" title="VSCode"></a>VSCode</h3><p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/colourstar/p/7872282.html">https://www.cnblogs.com/colourstar/p/7872282.html</a></p>
-<h3 id="ffmpeg"><a href="#ffmpeg" class="headerlink" title="ffmpeg"></a>ffmpeg</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pacman -S ffmpeg</span><br></pre></td></tr></table></figure>
+<h3 id="ffmpeg"><a href="#ffmpeg" class="headerlink" title="ffmpeg"></a>ffmpeg</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pacman <span class="attr">-S</span> ffmpeg</span><br></pre></td></tr></table></figure>
 
 
 
@@ -715,11 +739,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">angular</a>
+                <a href="javascript:void(0)" class="js-tag color3">windows</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">windows</a>
+                <a href="javascript:void(0)" class="js-tag color3">angular</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -867,15 +891,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ss</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color1">proxy</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">sts</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ss</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -903,6 +927,18 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">frida</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">alpine</a>
               </li>
              
@@ -916,18 +952,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">archlinux</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">frida</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -959,15 +983,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">razor</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">elk</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">ffmpeg</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">razor</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1015,7 +1039,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
+                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1023,7 +1047,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
+                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1119,10 +1143,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ab</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">wget</a>
               </li>
              
@@ -1132,6 +1152,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">微信支付</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ab</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1163,11 +1187,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
+                <a href="javascript:void(0)" class="js-tag color5">kali</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">kali</a>
+                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
               </li>
              
               <li class="article-tag-list-item">

@@ -366,7 +366,7 @@ var _hmt = _hmt || [];
       
         <h2 id="下载-redis-源码"><a href="#下载-redis-源码" class="headerlink" title="下载 redis 源码"></a>下载 redis 源码</h2><p><a target="_blank" rel="noopener" href="https://download.redis.io/releases/redis-7.2.4.tar.gz">redis-7.2.4.tar.gz</a></p>
 <p><a target="_blank" rel="noopener" href="https://redis.io/download">https://redis.io/download</a></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 下载到 /opt 目录下</span></span><br><span class="line">wget https://download.redis.io/releases/redis-7.2.4.tar.gz -P /opt</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 下载到 /opt 目录下</span></span><br><span class="line">wget https://download.redis.io/releases/redis-7.2.4.tar.gz <span class="attr">-P</span> /opt</span><br></pre></td></tr></table></figure>
         
           <a class="article-more-a" href="/2024/07/07/db/redis/03.rocky-install-redis.7.2.4/#more">more >></a>
         
@@ -742,7 +742,7 @@ var _hmt = _hmt || [];
 <p><a target="_blank" rel="noopener" href="https://github.com/helm/helm/releases">https://github.com/helm/helm/releases</a> 选择对应的版本</p>
 <p>下载地址 <a target="_blank" rel="noopener" href="https://get.helm.sh/helm-v3.14.0-linux-amd64.tar.gz">https://get.helm.sh/helm-v3.14.0-linux-amd64.tar.gz</a></p>
 <p>选择国内镜像下载 <a target="_blank" rel="noopener" href="https://mirrors.huaweicloud.com/helm/v3.14.0/">https://mirrors.huaweicloud.com/helm/v3.14.0/</a></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 解压</span></span><br><span class="line">tar -zxvf helm-v3.14.0-linux-amd64.tar.gz</span><br><span class="line"><span class="built_in">mv</span> linux-amd64/helm /usr/local/bin/helm</span><br><span class="line">helm version</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前配置的仓库地址</span></span><br><span class="line">$ helm repo list</span><br><span class="line"><span class="comment"># 删除默认仓库，默认在国外pull很慢</span></span><br><span class="line">$ helm repo remove stable</span><br><span class="line"><span class="comment"># 添加几个常用的仓库,可自定义名字</span></span><br><span class="line">$ helm repo add stable https://kubernetes.oss-cn-hangzhou.aliyuncs.com/charts</span><br><span class="line">$ helm repo add aliyun https://kubernetes.oss-cn-hangzhou.aliyuncs.com/charts</span><br><span class="line">$ helm repo add kaiyuanshe http://mirror.kaiyuanshe.cn/kubernetes/charts</span><br><span class="line">$ helm repo add azure http://mirror.azure.cn/kubernetes/charts</span><br><span class="line">$ helm repo add dandydev https://dandydeveloper.github.io/charts</span><br><span class="line">$ helm repo add bitnami https://charts.bitnami.com/bitnami</span><br><span class="line"><span class="comment"># 搜索chart</span></span><br><span class="line">$ helm search repo redis</span><br><span class="line"><span class="comment"># 拉取chart包到本地</span></span><br><span class="line">$ helm pull bitnami/redis-cluster --version 8.1.2</span><br><span class="line"><span class="comment"># 安装redis-ha集群，取名redis-ha，需要指定持存储类</span></span><br><span class="line">$ helm install redis-cluster bitnami/redis-cluster --<span class="built_in">set</span> global.storageClass=nfs,global.redis.password=xiagao --version 8.1.2</span><br><span class="line"><span class="comment"># 卸载</span></span><br><span class="line">$ helm uninstall redis-cluster</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 解压</span></span><br><span class="line">tar <span class="attr">-zxvf</span> helm-v3.14.0-linux-amd64.tar.gz</span><br><span class="line"><span class="built_in">mv</span> linux-amd64/helm /usr/local/bin/helm</span><br><span class="line">helm version</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前配置的仓库地址</span></span><br><span class="line">$ helm repo list</span><br><span class="line"><span class="comment"># 删除默认仓库，默认在国外pull很慢</span></span><br><span class="line">$ helm repo remove stable</span><br><span class="line"><span class="comment"># 添加几个常用的仓库,可自定义名字</span></span><br><span class="line">$ helm repo add stable https://kubernetes.oss-cn-hangzhou.aliyuncs.com/charts</span><br><span class="line">$ helm repo add aliyun https://kubernetes.oss-cn-hangzhou.aliyuncs.com/charts</span><br><span class="line">$ helm repo add kaiyuanshe http://mirror.kaiyuanshe.cn/kubernetes/charts</span><br><span class="line">$ helm repo add azure http://mirror.azure.cn/kubernetes/charts</span><br><span class="line">$ helm repo add dandydev https://dandydeveloper.github.io/charts</span><br><span class="line">$ helm repo add bitnami https://charts.bitnami.com/bitnami</span><br><span class="line"><span class="comment"># 搜索chart</span></span><br><span class="line">$ helm search repo redis</span><br><span class="line"><span class="comment"># 拉取chart包到本地</span></span><br><span class="line">$ helm pull bitnami/redis-cluster <span class="attr">--version</span> 8.1.2</span><br><span class="line"><span class="comment"># 安装redis-ha集群，取名redis-ha，需要指定持存储类</span></span><br><span class="line">$ helm install redis-cluster bitnami/redis-cluster <span class="attr">--set</span> global.storageClass=nfs,global.redis.password=xiagao <span class="attr">--version</span> 8.1.2</span><br><span class="line"><span class="comment"># 卸载</span></span><br><span class="line">$ helm uninstall redis-cluster</span><br></pre></td></tr></table></figure>
 
 
 
@@ -956,11 +956,11 @@ var _hmt = _hmt || [];
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">  7   7   7</span><br><span class="line">d rwx rwx rwx</span><br><span class="line"></span><br><span class="line">r4</span><br><span class="line">w2</span><br><span class="line">x1</span><br><span class="line">_0</span><br><span class="line"></span><br><span class="line">第一个7表示当前文件的拥有者</span><br><span class="line">第二个7表示当前文件的所属组</span><br><span class="line">第三个7表示当前文件的组外权限</span><br></pre></td></tr></table></figure>
 
 <p><strong>端口</strong></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># yum install net-tools</span></span><br><span class="line"><span class="comment"># sudo pacman -S net-tools</span></span><br><span class="line"></span><br><span class="line">netstat: <span class="built_in">command</span> not found</span><br><span class="line"></span><br><span class="line"><span class="built_in">sudo</span> pacman -S lsof</span><br><span class="line"></span><br><span class="line">lsof -i:8081</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># yum install net-tools</span></span><br><span class="line"><span class="comment"># sudo pacman -S net-tools</span></span><br><span class="line"></span><br><span class="line">netstat: <span class="built_in">command</span> not found</span><br><span class="line"></span><br><span class="line"><span class="built_in">sudo</span> pacman <span class="attr">-S</span> lsof</span><br><span class="line"></span><br><span class="line">lsof <span class="attr">-i</span>:8081</span><br></pre></td></tr></table></figure>
 
 
 
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">netstat -tunlp | grep 80 </span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">netstat <span class="attr">-tunlp</span> | grep 80 </span><br></pre></td></tr></table></figure>
 
 
 
@@ -1067,10 +1067,10 @@ var _hmt = _hmt || [];
 
 
 
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># vim /usr/lib/systemd/system/vsftpd.service</span></span><br><span class="line"></span><br><span class="line">[Unit]</span><br><span class="line">Description=Vsftpd Service</span><br><span class="line">After=network.target syslog.target</span><br><span class="line"></span><br><span class="line">[Service]</span><br><span class="line"><span class="comment"># start main service</span></span><br><span class="line">ExecStart=/usr/local/vsftpd/bin/vsftpd /usr/local/vsftpd/conf/vsftpd.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># restart main service</span></span><br><span class="line">ExecReload=/bin/kill -s HUP <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># stop main service</span></span><br><span class="line">ExecStop=/bin/kill -s QUIT <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># use private tmp</span></span><br><span class="line">PrivateTmp=<span class="literal">true</span></span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br><span class="line"></span><br><span class="line">systemctl <span class="built_in">enable</span> vsftpd.service --now</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># vim /usr/lib/systemd/system/vsftpd.service</span></span><br><span class="line"></span><br><span class="line">[Unit]</span><br><span class="line">Description=Vsftpd Service</span><br><span class="line">After=network.target syslog.target</span><br><span class="line"></span><br><span class="line">[Service]</span><br><span class="line"><span class="comment"># start main service</span></span><br><span class="line">ExecStart=/usr/local/vsftpd/bin/vsftpd /usr/local/vsftpd/conf/vsftpd.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># restart main service</span></span><br><span class="line">ExecReload=/bin/kill <span class="attr">-s</span> HUP <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># stop main service</span></span><br><span class="line">ExecStop=/bin/kill <span class="attr">-s</span> QUIT <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># use private tmp</span></span><br><span class="line">PrivateTmp=<span class="literal">true</span></span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br><span class="line"></span><br><span class="line">systemctl <span class="built_in">enable</span> vsftpd.service <span class="attr">--now</span></span><br></pre></td></tr></table></figure>
 
 <p>**配置 vsftpd.conf **</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 去掉所有的注释行及空行</span></span><br><span class="line">grep -v <span class="string">&quot;^#&quot;</span> vsftpd.conf &gt; vsftpd.conf</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 去掉所有的注释行及空行</span></span><br><span class="line">grep <span class="attr">-v</span> <span class="string">&quot;^#&quot;</span> vsftpd.conf &gt; vsftpd.conf</span><br></pre></td></tr></table></figure>
 
 
 
@@ -1107,7 +1107,7 @@ var _hmt = _hmt || [];
 <p>虚拟用户登录：FTP 专有用户，两种方式实现虚拟用，本地数据文件和数据库服务器</p>
 <p><strong>本地数据文件</strong></p>
 <p>一行用户名，一行密码。奇数行为用户名，偶数行为密码。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dnf install -y libdb-utils</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dnf install <span class="attr">-y</span> libdb-utils</span><br></pre></td></tr></table></figure>
 
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">cat &gt;&gt; ftp_user.txt&lt;&lt;EOF</span><br><span class="line">tom</span><br><span class="line">tom123</span><br><span class="line">jack</span><br><span class="line">jack123</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line">db_load -T -t hash -f /usr/local/vsftpd/conf/user/ftp_user.txt /usr/local/vsftpd/conf/user/ftp_login.db</span><br><span class="line"></span><br><span class="line">chmod 600 /usr/local/vsftpd/conf/user/ftp_login.db</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
@@ -1215,13 +1215,13 @@ var _hmt = _hmt || [];
       
         <h2 id="安装-Docker"><a href="#安装-Docker" class="headerlink" title="安装 Docker"></a>安装 Docker</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># dnf config-manager --add-repo http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo</span></span><br><span class="line"><span class="comment"># dnf update -y &amp;&amp; yum install -y yum-utils docker-ce</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># mkdir -p /etc/docker</span></span><br><span class="line"><span class="comment"># cat &gt; /etc/docker/daemon.json &lt;&lt;EOF</span></span><br><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;registry-mirrors&quot;</span>: [<span class="string">&quot;https://docker.mirrors.sjtug.sjtu.edu.cn&quot;</span>],</span><br><span class="line">  <span class="string">&quot;exec-opts&quot;</span>: [</span><br><span class="line">    <span class="string">&quot;native.cgroupdriver=systemd&quot;</span></span><br><span class="line">  ],</span><br><span class="line">  <span class="string">&quot;log-driver&quot;</span>: <span class="string">&quot;json-file&quot;</span>,</span><br><span class="line">  <span class="string">&quot;log-opts&quot;</span>: &#123;</span><br><span class="line">    <span class="string">&quot;max-size&quot;</span>: <span class="string">&quot;100m&quot;</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line"><span class="comment"># mkdir -p /etc/systemd/system/docker.service.d</span></span><br><span class="line"><span class="comment"># systemctl daemon-reload &amp;&amp; systemctl enable docker --now</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="安装-Docker-compose"><a href="#安装-Docker-compose" class="headerlink" title="安装 Docker compose"></a>安装 Docker compose</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># curl -L &quot;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)&quot; -o /usr/local/bin/docker-compose</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># curl -L &quot;https://ghproxy.com/https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)&quot; -o /usr/local/bin/docker-compose</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">chmod</span> +x /usr/local/bin/docker-compose</span><br><span class="line"></span><br><span class="line"><span class="built_in">ln</span> -s /usr/local/bin/docker-compose /usr/bin/docker-compose</span><br></pre></td></tr></table></figure>
+<h2 id="安装-Docker-compose"><a href="#安装-Docker-compose" class="headerlink" title="安装 Docker compose"></a>安装 Docker compose</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># curl -L &quot;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)&quot; -o /usr/local/bin/docker-compose</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># curl -L &quot;https://ghproxy.com/https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)&quot; -o /usr/local/bin/docker-compose</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">chmod</span> +x /usr/local/bin/docker-compose</span><br><span class="line"></span><br><span class="line"><span class="built_in">ln</span> <span class="attr">-s</span> /usr/local/bin/docker-compose /usr/bin/docker-compose</span><br></pre></td></tr></table></figure>
 
-<h2 id="下拉离线安装包"><a href="#下拉离线安装包" class="headerlink" title="下拉离线安装包"></a>下拉离线安装包</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">wget https://ghproxy.com/https://github.com/goharbor/harbor/releases/download/v2.9.0/harbor-offline-installer-v2.9.0.tgz</span><br><span class="line"></span><br><span class="line">tar -xvf harbor-offline-installer-v2.9.0.tgz -C /usr/local/</span><br><span class="line"></span><br><span class="line"><span class="built_in">cp</span> harbor.yml.tmpl harbor.yml</span><br><span class="line"></span><br><span class="line">vim harbor.yml</span><br><span class="line"></span><br><span class="line">修改 </span><br><span class="line">hostname: hub.vm.io</span><br><span class="line">data_volume: /data/harbor/harbor_data</span><br><span class="line">http.port: 8930</span><br><span class="line"></span><br><span class="line"><span class="comment">## 如果修改 harbor.yml 后，需要重新执行 ./prepare</span></span><br><span class="line"></span><br><span class="line"><span class="comment">#执行安装程序</span></span><br><span class="line">./install.sh</span><br></pre></td></tr></table></figure>
+<h2 id="下拉离线安装包"><a href="#下拉离线安装包" class="headerlink" title="下拉离线安装包"></a>下拉离线安装包</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">wget https://ghproxy.com/https://github.com/goharbor/harbor/releases/download/v2.9.0/harbor-offline-installer-v2.9.0.tgz</span><br><span class="line"></span><br><span class="line">tar <span class="attr">-xvf</span> harbor-offline-installer-v2.9.0.tgz <span class="attr">-C</span> /usr/local/</span><br><span class="line"></span><br><span class="line"><span class="built_in">cp</span> harbor.yml.tmpl harbor.yml</span><br><span class="line"></span><br><span class="line">vim harbor.yml</span><br><span class="line"></span><br><span class="line">修改 </span><br><span class="line">hostname: hub.vm.io</span><br><span class="line">data_volume: /data/harbor/harbor_data</span><br><span class="line">http.port: 8930</span><br><span class="line"></span><br><span class="line"><span class="comment">## 如果修改 harbor.yml 后，需要重新执行 ./prepare</span></span><br><span class="line"></span><br><span class="line"><span class="comment">#执行安装程序</span></span><br><span class="line">./install.sh</span><br></pre></td></tr></table></figure>
 
 <h2 id="修改-docker-配置"><a href="#修改-docker-配置" class="headerlink" title="修改 docker 配置"></a>修改 docker 配置</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/docker/daemon.json</span><br><span class="line"></span><br><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;registry-mirrors&quot;</span>: [<span class="string">&quot;https://docker.mirrors.sjtug.sjtu.edu.cn&quot;</span>],</span><br><span class="line">  <span class="string">&quot;insecure-registries&quot;</span>:[<span class="string">&quot;http://hub.vm.io&quot;</span>],</span><br><span class="line">  <span class="string">&quot;exec-opts&quot;</span>: [</span><br><span class="line">    <span class="string">&quot;native.cgroupdriver=systemd&quot;</span></span><br><span class="line">  ],</span><br><span class="line">  <span class="string">&quot;log-driver&quot;</span>: <span class="string">&quot;json-file&quot;</span>,</span><br><span class="line">  <span class="string">&quot;log-opts&quot;</span>: &#123;</span><br><span class="line">    <span class="string">&quot;max-size&quot;</span>: <span class="string">&quot;100m&quot;</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">systemctl daemon-reload</span><br><span class="line">systemctl restart docker</span><br><span class="line">vim /usr/lib/systemd/system/docker.service</span><br></pre></td></tr></table></figure>
 
-<h2 id="测试上传"><a href="#测试上传" class="headerlink" title="测试上传"></a>测试上传</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">docker login --username=你的用户名 hub.vm.io:5000</span><br><span class="line">docker <span class="built_in">logout</span> hub.vm.io:5000</span><br><span class="line"></span><br><span class="line">docker login hub.vm.io:5000</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 harbor 上面创建 test 项目</span></span><br><span class="line">docker pull tomcat</span><br><span class="line">docker tag tomcat:latest  hub.vm.io/test/tomcat:v1</span><br><span class="line"></span><br><span class="line">docker push  hub.vm.io/test/tomcat:v1</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="测试上传"><a href="#测试上传" class="headerlink" title="测试上传"></a>测试上传</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">docker login <span class="attr">--username</span>=你的用户名 hub.vm.io:5000</span><br><span class="line">docker <span class="built_in">logout</span> hub.vm.io:5000</span><br><span class="line"></span><br><span class="line">docker login hub.vm.io:5000</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 harbor 上面创建 test 项目</span></span><br><span class="line">docker pull tomcat</span><br><span class="line">docker tag tomcat:latest  hub.vm.io/test/tomcat:v1</span><br><span class="line"></span><br><span class="line">docker push  hub.vm.io/test/tomcat:v1</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <h2 id="开机自启"><a href="#开机自启" class="headerlink" title="开机自启"></a>开机自启</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">vim /usr/lib/systemd/system/harbor.service</span><br><span class="line"></span><br><span class="line">[Unit]</span><br><span class="line">Description=Harbor</span><br><span class="line">After=docker.service systemd-networkd.service systemd-resolved.service</span><br><span class="line">Requires=docker.service</span><br><span class="line">Documentation=http://github.com/vmware/harbor</span><br><span class="line">[Service]</span><br><span class="line">Type=simple</span><br><span class="line">Restart=on-failure</span><br><span class="line">RestartSec=5</span><br><span class="line">ExecStart=/usr/local/bin/docker-compose -f /usr/local/harbor/docker-compose.yml up</span><br><span class="line">ExecStop=/usr/local/bin/docker-compose -f /usr/local/harbor/docker-compose.yml down</span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br><span class="line"></span><br><span class="line">systemctl enable harbor.service --now</span><br></pre></td></tr></table></figure>
 
@@ -1442,11 +1442,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">angular</a>
+                <a href="javascript:void(0)" class="js-tag color3">windows</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">windows</a>
+                <a href="javascript:void(0)" class="js-tag color3">angular</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1594,15 +1594,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ss</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color1">proxy</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">sts</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ss</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1630,6 +1630,18 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">frida</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">alpine</a>
               </li>
              
@@ -1643,18 +1655,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">archlinux</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">frida</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1686,15 +1686,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">razor</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">elk</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">ffmpeg</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">razor</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1742,7 +1742,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
+                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1750,7 +1750,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
+                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1846,10 +1846,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ab</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">wget</a>
               </li>
              
@@ -1859,6 +1855,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">微信支付</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ab</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1890,11 +1890,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
+                <a href="javascript:void(0)" class="js-tag color5">kali</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">kali</a>
+                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
               </li>
              
               <li class="article-tag-list-item">

@@ -319,7 +319,7 @@ var _hmt = _hmt || [];
 <p>以上错误需要升级 openssl</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/usr/bin/ld: cannot find -lcap</span><br><span class="line">collect2: error: ld returned 1 exit status</span><br><span class="line">make: *** [vsftpd] Error 1</span><br></pre></td></tr></table></figure>
 
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum -y install libcap libcap-devel</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum <span class="attr">-y</span> install libcap libcap-devel</span><br></pre></td></tr></table></figure>
 
 
 
@@ -382,7 +382,7 @@ var _hmt = _hmt || [];
 
 
 <p><strong>开机自启</strong></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># vim /usr/lib/systemd/system/vsftpd.service</span></span><br><span class="line"></span><br><span class="line">[Unit]</span><br><span class="line">Description=Vsftpd Service</span><br><span class="line">After=network.target syslog.target</span><br><span class="line"></span><br><span class="line">[Service]</span><br><span class="line"><span class="comment"># start main service</span></span><br><span class="line">ExecStart=/usr/local/vsftpd/bin/vsftpd /usr/local/vsftpd/conf/vsftpd.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># restart main service</span></span><br><span class="line">ExecReload=/bin/kill -s HUP <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># stop main service</span></span><br><span class="line">ExecStop=/bin/kill -s QUIT <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># use private tmp</span></span><br><span class="line">PrivateTmp=<span class="literal">true</span></span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br><span class="line"></span><br><span class="line"><span class="comment"># systemctl restart vsftpd</span></span><br><span class="line"><span class="comment"># systemctl enable vsftpd.service</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># vim /usr/lib/systemd/system/vsftpd.service</span></span><br><span class="line"></span><br><span class="line">[Unit]</span><br><span class="line">Description=Vsftpd Service</span><br><span class="line">After=network.target syslog.target</span><br><span class="line"></span><br><span class="line">[Service]</span><br><span class="line"><span class="comment"># start main service</span></span><br><span class="line">ExecStart=/usr/local/vsftpd/bin/vsftpd /usr/local/vsftpd/conf/vsftpd.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># restart main service</span></span><br><span class="line">ExecReload=/bin/kill <span class="attr">-s</span> HUP <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># stop main service</span></span><br><span class="line">ExecStop=/bin/kill <span class="attr">-s</span> QUIT <span class="variable">$MAINPID</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># use private tmp</span></span><br><span class="line">PrivateTmp=<span class="literal">true</span></span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br><span class="line"></span><br><span class="line"><span class="comment"># systemctl restart vsftpd</span></span><br><span class="line"><span class="comment"># systemctl enable vsftpd.service</span></span><br></pre></td></tr></table></figure>
 
 
 
@@ -403,7 +403,7 @@ var _hmt = _hmt || [];
 <h3 id="openssl"><a href="#openssl" class="headerlink" title="openssl"></a>openssl</h3><p><a target="_blank" rel="noopener" href="https://www.openssl.org/source/">https://www.openssl.org/source/</a></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># openssl ciphers -v -tls1</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ldconfig -v</span></span><br></pre></td></tr></table></figure>
 
-<h4 id="openssl1-1-11"><a href="#openssl1-1-11" class="headerlink" title="openssl1.1.11"></a>openssl1.1.11</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># wget https://www.openssl.org/source/openssl-1.1.1l.tar.gz</span></span><br><span class="line"><span class="comment"># tar -zxvf openssl-1.1.1l.tar.gz</span></span><br><span class="line"><span class="comment"># cd openssl-1.1.11</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ./config</span></span><br><span class="line"><span class="comment"># make -j2 &amp;&amp; make install</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ln -sv /usr/local/bin/openssl /usr/bin/openssl</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># echo &quot;/usr/local/lib64&quot; &gt; /etc/ld.so.conf.d/openssl.conf</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ldconfig</span></span><br><span class="line"></span><br><span class="line">[root@Docker ~]# openssl version -a</span><br><span class="line">OpenSSL 1.1.1l  24 Aug 2021</span><br><span class="line">built on: Sun Sep 12 07:14:06 2021 UTC</span><br><span class="line">platform: linux-x86_64</span><br><span class="line">options:  bn(64,64) rc4(16x,int) des(int) idea(int) blowfish(ptr) </span><br><span class="line">compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_CPUID_OBJ -DOPENSSL_IA32_SSE2 -DOPENSSL_BN_ASM_MONT -DOPENSSL_BN_ASM_MONT5 -DOPENSSL_BN_ASM_GF2m -DSHA1_ASM -DSHA256_ASM -DSHA512_ASM -DKECCAK1600_ASM -DRC4_ASM -DMD5_ASM -DAESNI_ASM -DVPAES_ASM -DGHASH_ASM -DECP_NISTZ256_ASM -DX25519_ASM -DPOLY1305_ASM -DNDEBUG</span><br><span class="line">OPENSSLDIR: <span class="string">&quot;/usr/local/ssl&quot;</span></span><br><span class="line">ENGINESDIR: <span class="string">&quot;/usr/local/lib64/engines-1.1&quot;</span></span><br><span class="line">Seeding <span class="built_in">source</span>: os-specific</span><br></pre></td></tr></table></figure>
+<h4 id="openssl1-1-11"><a href="#openssl1-1-11" class="headerlink" title="openssl1.1.11"></a>openssl1.1.11</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># wget https://www.openssl.org/source/openssl-1.1.1l.tar.gz</span></span><br><span class="line"><span class="comment"># tar -zxvf openssl-1.1.1l.tar.gz</span></span><br><span class="line"><span class="comment"># cd openssl-1.1.11</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ./config</span></span><br><span class="line"><span class="comment"># make -j2 &amp;&amp; make install</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ln -sv /usr/local/bin/openssl /usr/bin/openssl</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># echo &quot;/usr/local/lib64&quot; &gt; /etc/ld.so.conf.d/openssl.conf</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ldconfig</span></span><br><span class="line"></span><br><span class="line">[root@Docker ~]# openssl version <span class="attr">-a</span></span><br><span class="line">OpenSSL 1.1.1l  24 Aug 2021</span><br><span class="line">built on: Sun Sep 12 07:14:06 2021 UTC</span><br><span class="line">platform: linux-x86_64</span><br><span class="line">options:  bn(64,64) rc4(16x,int) des(int) idea(int) blowfish(ptr) </span><br><span class="line">compiler: gcc <span class="attr">-fPIC</span> <span class="attr">-pthread</span> <span class="attr">-m64</span> <span class="attr">-Wa</span>,--noexecstack <span class="attr">-Wall</span> <span class="attr">-O3</span> <span class="attr">-DOPENSSL_USE_NODELETE</span> <span class="attr">-DL_ENDIAN</span> <span class="attr">-DOPENSSL_PIC</span> <span class="attr">-DOPENSSL_CPUID_OBJ</span> <span class="attr">-DOPENSSL_IA32_SSE2</span> <span class="attr">-DOPENSSL_BN_ASM_MONT</span> <span class="attr">-DOPENSSL_BN_ASM_MONT5</span> <span class="attr">-DOPENSSL_BN_ASM_GF2m</span> <span class="attr">-DSHA1_ASM</span> <span class="attr">-DSHA256_ASM</span> <span class="attr">-DSHA512_ASM</span> <span class="attr">-DKECCAK1600_ASM</span> <span class="attr">-DRC4_ASM</span> <span class="attr">-DMD5_ASM</span> <span class="attr">-DAESNI_ASM</span> <span class="attr">-DVPAES_ASM</span> <span class="attr">-DGHASH_ASM</span> <span class="attr">-DECP_NISTZ256_ASM</span> <span class="attr">-DX25519_ASM</span> <span class="attr">-DPOLY1305_ASM</span> <span class="attr">-DNDEBUG</span></span><br><span class="line">OPENSSLDIR: <span class="string">&quot;/usr/local/ssl&quot;</span></span><br><span class="line">ENGINESDIR: <span class="string">&quot;/usr/local/lib64/engines-1.1&quot;</span></span><br><span class="line">Seeding <span class="built_in">source</span>: os-specific</span><br></pre></td></tr></table></figure>
 
 
 
@@ -421,7 +421,7 @@ var _hmt = _hmt || [];
 
 <p>解决方案如下：</p>
 <p>With your original version of OpenSSL it knew how to find the shared libs because <code>/usr/lib64</code> is included in the linker’s search path. When you downloaded and compiled a “local” copy of OpenSSL, the shared libs were placed in <code>/usr/local/lib64</code> by default. So you probably just need to add this directory to the search path of the linker, like this (as root):</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># echo &quot;/usr/local/lib64&quot; &gt; /etc/ld.so.conf.d/openssl.conf</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ldconfig</span></span><br><span class="line"></span><br><span class="line">[root@Docker ~]# openssl version -a</span><br><span class="line">OpenSSL 3.0.0 7 sep 2021 (Library: OpenSSL 3.0.0 7 sep 2021)</span><br><span class="line">built on: Sun Sep 12 06:26:39 2021 UTC</span><br><span class="line">platform: linux-x86_64</span><br><span class="line">options:  bn(64,64)</span><br><span class="line">compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG</span><br><span class="line">OPENSSLDIR: <span class="string">&quot;/usr/local/ssl&quot;</span></span><br><span class="line">ENGINESDIR: <span class="string">&quot;/usr/local/lib64/engines-3&quot;</span></span><br><span class="line">MODULESDIR: <span class="string">&quot;/usr/local/lib64/ossl-modules&quot;</span></span><br><span class="line">Seeding <span class="built_in">source</span>: os-specific</span><br><span class="line">CPUINFO: OPENSSL_ia32cap=0xfffa32034f8bffff:0x9c67ab</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># echo &quot;/usr/local/lib64&quot; &gt; /etc/ld.so.conf.d/openssl.conf</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ldconfig</span></span><br><span class="line"></span><br><span class="line">[root@Docker ~]# openssl version <span class="attr">-a</span></span><br><span class="line">OpenSSL 3.0.0 7 sep 2021 (Library: OpenSSL 3.0.0 7 sep 2021)</span><br><span class="line">built on: Sun Sep 12 06:26:39 2021 UTC</span><br><span class="line">platform: linux-x86_64</span><br><span class="line">options:  bn(64,64)</span><br><span class="line">compiler: gcc <span class="attr">-fPIC</span> <span class="attr">-pthread</span> <span class="attr">-m64</span> <span class="attr">-Wa</span>,--noexecstack <span class="attr">-Wall</span> <span class="attr">-O3</span> <span class="attr">-DOPENSSL_USE_NODELETE</span> <span class="attr">-DL_ENDIAN</span> <span class="attr">-DOPENSSL_PIC</span> <span class="attr">-DOPENSSL_BUILDING_OPENSSL</span> <span class="attr">-DNDEBUG</span></span><br><span class="line">OPENSSLDIR: <span class="string">&quot;/usr/local/ssl&quot;</span></span><br><span class="line">ENGINESDIR: <span class="string">&quot;/usr/local/lib64/engines-3&quot;</span></span><br><span class="line">MODULESDIR: <span class="string">&quot;/usr/local/lib64/ossl-modules&quot;</span></span><br><span class="line">Seeding <span class="built_in">source</span>: os-specific</span><br><span class="line">CPUINFO: OPENSSL_ia32cap=0xfffa32034f8bffff:0x9c67ab</span><br></pre></td></tr></table></figure>
 
 
 
@@ -763,11 +763,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">angular</a>
+                <a href="javascript:void(0)" class="js-tag color3">windows</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">windows</a>
+                <a href="javascript:void(0)" class="js-tag color3">angular</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -915,15 +915,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ss</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color1">proxy</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">sts</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ss</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -951,6 +951,18 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">frida</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">alpine</a>
               </li>
              
@@ -964,18 +976,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">archlinux</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">frida</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">fiddler</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">模拟器</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1007,15 +1007,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">razor</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">elk</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">ffmpeg</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">razor</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1063,7 +1063,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
+                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1071,7 +1071,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">keycloak</a>
+                <a href="javascript:void(0)" class="js-tag color2">qrcode</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1167,10 +1167,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">ab</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">wget</a>
               </li>
              
@@ -1180,6 +1176,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">微信支付</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">ab</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1211,11 +1211,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
+                <a href="javascript:void(0)" class="js-tag color5">kali</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">kali</a>
+                <a href="javascript:void(0)" class="js-tag color2">fedora</a>
               </li>
              
               <li class="article-tag-list-item">
